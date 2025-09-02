@@ -1,19 +1,22 @@
-n = int(input())
-a = list(map(int,input().split()))
-freq = [0 for i in range(n+2)]
-for i in a:
-    freq[i] += 1
-mex = 0
-for i in range(n + 2):
-    if freq[i] == 0:
-        mex = i
-        break
-print(freq, mex)
 
-for i in a:
-    if i >= mex:
-        print(mex, end = ' ')
-    elif freq[i] == 1:
-        print(i, end = ' ')
+l, r = map(int, input().split())
+
+
+def ask(sm):
+    if (sm * (sm - 1)) // 2 <= r:
+        return 1
     else:
-        print(mex, end = ' ')
+        return 0
+
+
+def main():
+    global r, l
+    while r > l:
+        mid = (l + r) // 2
+        if ask(mid):
+            l = mid+1
+        else:
+            r = mid
+    print(l-1)
+main()
+

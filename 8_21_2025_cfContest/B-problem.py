@@ -1,23 +1,14 @@
-n = int(input())
-a = list(map(int,input().split()))
-
-freq = [0 for i in range(n + 2)]
-
-for i in a:
-    freq[i] += 1
-
-mex = 0
-for i in range(n + 2):
-    if freq[i] == 0:
-        mex = i
-        break
-
-
-
-for i in a:
-    if i >= mex:
-        print(mex, end = ' ')
-    elif freq[i] == 1:
-        print(i, end = ' ')
-    else:
-        print(mex, end = ' ')
+def main():
+    t = int(input())
+    for _ in range(t):
+        a, b = map(int, input().split())
+        b -= a
+        l, r = 2, 1000000000
+        while l < r:
+            m = (l + r) // 2
+            if m * (m - 1) // 2 <= b:
+                l = m+1
+            else:
+                r = m
+        print(l-1)
+main()

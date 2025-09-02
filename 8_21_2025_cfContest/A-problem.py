@@ -1,24 +1,14 @@
-# my_list = ['apple', 'banana', 'cherry']
-# print(f"Original list: {my_list}")
-# D = len(my_list)
-# V = 0
-# # Add 'orange' to the beginning of the list
-# my_list.insert(D, 'orange')
-# print(f"Updated list: {my_list}")
-t = int(input())
-def solve():
-    n = int(input())
-    final = list(map(str, input()))
-    s = int(input())
-    b = input()
-    c = input()
-    for i in range(len(c)):
-        if c[i] == 'D':
-            final.insert(len(final), b[i])
-        else:
-            final.insert(0, b[i])
+t=int(input())
+for _ in range(t):
+    a, b = map(int, input().split())
+    def main():
+        l, r = 2, 1e9
+        while l<r:
+            mid = (l+r)//2
+            if mid*(mid-1)//2+a <= b:
+                l = mid+1
+            else:
+                r=mid
+        print(int(l-1))
 
-    print(''.join(final))
-for i in range(t):
-    solve()
-
+    main()

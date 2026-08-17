@@ -1,14 +1,16 @@
-def main():
-    t = int(input())
-    for _ in range(t):
-        a, b = map(int, input().split())
-        b -= a
-        l, r = 2, 1000000000
-        while l < r:
-            m = (l + r) // 2
-            if m * (m - 1) // 2 <= b:
-                l = m+1
-            else:
-                r = m
-        print(l-1)
-main()
+
+t = int(input())
+for _ in range(t):
+    n = int(input())
+    a = list(map(str, input().split()))
+    left = []
+    right = ""
+    for i in range(n-1):
+        if a[i] < a[i+1]:
+            if len(left)==0 or a[i]>min(left):
+                left.insert(len(left)-1,a[i])
+            elif a[i]<min(left):
+                left.insert(0,a[i])
+        else:
+                right+=a[i]
+    print("".join(left)+right)

@@ -19,25 +19,34 @@
 
 # 2244 - Nikita and Books
 
+# t = int(input())
+# for _ in range(t):
+#     n = int(input())
+#     arr = list(map(int, input().split()))
+#     collector = 0
+#     fault = False
+#     for i in range(n):
+#         if arr[i]>i+1 and i!=n-1:
+#             collector += arr[i]-(i+1)
+#         if arr[i]<=i+1:
+#             if collector >= (i+1-arr[i]):
+#                 collector-=i+1-arr[i]
+#             else:
+#                 fault=True
+#                 break
+#     if fault:
+#         print("NO")
+#     else:
+#         print("YES")
+
+# 2241B - Good times, Good times
+
 t = int(input())
 for _ in range(t):
-    n = int(input())
-    arr = list(map(int, input().split()))
-    collector = 0
-    fault = False
-    for i in range(n):
-        if arr[i]>i+1 and i!=n-1:
-            collector += arr[i]-(i+1)
-        if arr[i]<=i+1:
-            if collector >= (i+1-arr[i]):
-                collector-=i+1-arr[i]
-            else:
-                fault=True
-                break
-    if fault:
-        print("NO")
-    else:
-        print("YES")
+    num = int(input())
+    d = len(str(num))
+    print(10**d+1)
+
 
 
 

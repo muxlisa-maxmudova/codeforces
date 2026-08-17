@@ -41,11 +41,38 @@
 
 # 2241B - Good times, Good times
 
+# t = int(input())
+# for _ in range(t):
+#     num = int(input())
+#     d = len(str(num))
+#     print(10**d+1)
+
+#2236 - Tatar TV show
+
 t = int(input())
 for _ in range(t):
-    num = int(input())
-    d = len(str(num))
-    print(10**d+1)
+    n,k = map(int, input().split())
+    binary = list(map(int, input()))
+    for i in range(n-k):
+        if binary[i] == 1:
+            binary[i] = 0
+            binary[i+k] = 1 - binary[i+k]
+    if sum(binary) == 0:
+        print("YES")
+    else:
+        print("NO")
+#
+# 5
+# 4 2
+# 1010
+# 3 2
+# 111
+# 3 3
+# 111
+# 3 1
+# 110
+# 1 1
+# 1
 
 
 

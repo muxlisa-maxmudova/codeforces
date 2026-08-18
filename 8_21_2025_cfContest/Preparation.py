@@ -64,17 +64,26 @@
 
 #Day - 2 Prefix max index
 
-temp = [12, 15, 10, 18, 14, 22, 19]
+# temp = [12, 15, 10, 18, 14, 22, 19]
+#
+# max_update = [0] * len(temp)
+# max_update[0] = temp[0]
+# for i in range(1, len(temp)):
+#     if temp[i] > max_update[i-1]: # mistake fixed
+#         max_update[i] = temp[i]
+#     else:
+#         max_update[i] = max_update[i-1]
+# print(max_update)
 
-max_update = [0] * len(temp)
-max_update[0] = temp[0]
-for i in range(1, len(temp)):
-    if temp[i] > max_update[i-1]: # mistake fixed
-        max_update[i] = temp[i]
-    else:
-        max_update[i] = max_update[i-1]
+# Suffix max index
+prices = [7, 1, 5, 3, 6, 4]
+max_update = [0] * len(prices) # [0 0 0 0 0 4]
+max_update[len(prices)-1] = prices[len(prices)-1]
+for i in range(len(prices)-2, -1, -1):
+    max_update[i] = max(max_update[i+1], prices[i])
 print(max_update)
 
+#[7, 6, 6, 6, 6, 4]
 
 
 

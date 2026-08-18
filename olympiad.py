@@ -64,28 +64,44 @@
 #     else:
 #         print("NO")
 
+# t = int(input())
+# for _ in range(t):
+#     n, m = map(int, input().split())
+#     s = []
+#     f = set()
+#     fault = False
+#     for _ in range(n + m):
+#         word = input()
+#         s.append(word)
+#     for i in range(n):
+#         f.add((s[i][0]).upper())
+#     for char in s[n:]:
+#         for j in char:
+#             if j not in f:
+#                 fault=True
+#                 break
+#     if fault:
+#         print("NO")
+#     else:
+#         print("YES")
+
 t = int(input())
 for _ in range(t):
-    n, m = map(int, input().split())
-    s = []
-    f = set()
-    fault = False
-    for _ in range(n + m):
-        word = input()
-        s.append(word)
-    for i in range(n):
-        f.add((s[i][0]).upper())
-    for char in s[n:]:
-        for j in char:
-            if j not in f:
-                fault=True
-                break
-    if fault:
-        print("NO")
-    else:
-        print("YES")
-
-
+    n = int(input())
+    arr = (list(map(int, input().split())))
+    max_Indx = [0] * n
+    for i in range(1,n):
+        if arr[i]>=arr[max_Indx[i-1]]:
+            max_Indx[i] = i
+        else:
+            max_Indx[i] = max_Indx[i - 1]
+    L = n-1
+    operations = 0
+    while L>=0:
+        target_indx = max_Indx[L]
+        L = target_indx
+        operations += 1
+    print(operations)
 
 
 

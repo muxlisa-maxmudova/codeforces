@@ -49,30 +49,31 @@
 
 #2236 - Tatar TV show
 
-t = int(input())
-for _ in range(t):
-    n,k = map(int, input().split())
-    binary = list(map(int, input()))
-    for i in range(n-k):
-        if binary[i] == 1:
-            binary[i] = 0
-            binary[i+k] = 1 - binary[i+k]
-    if sum(binary) == 0:
-        print("YES")
+# t = int(input())
+# for _ in range(t):
+#     n,k = map(int, input().split())
+#     binary = list(map(int, input()))
+#     for i in range(n-k):
+#         if binary[i] == 1:
+#             binary[i] = 0
+#             binary[i+k] = 1 - binary[i+k]
+#     if sum(binary) == 0:
+#         print("YES")
+#     else:
+#         print("NO")
+
+#Day - 2 Prefix max index
+
+temp = [12, 15, 10, 18, 14, 22, 19]
+
+max_update = [0] * len(temp)
+max_update[0] = temp[0]
+for i in range(1, len(temp)):
+    if temp[i] > max_update[i-1]: # mistake fixed
+        max_update[i] = temp[i]
     else:
-        print("NO")
-#
-# 5
-# 4 2
-# 1010
-# 3 2
-# 111
-# 3 3
-# 111
-# 3 1
-# 110
-# 1 1
-# 1
+        max_update[i] = max_update[i-1]
+print(max_update)
 
 
 
@@ -111,9 +112,3 @@ for _ in range(t):
 
 
 
-# 4 3 1 2 => 4 = n - i => 3 = 4 - 1; l = 1, 2
-
-# 6
-# 5 1 2 3 6 4 =>
-# 6 3 2 1 5 4
-# 3 2 1 4

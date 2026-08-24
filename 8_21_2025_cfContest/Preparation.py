@@ -76,48 +76,11 @@
 # print(max_update)
 
 # Suffix max index
-prices = [7, 1, 5, 3, 6, 4]
-max_update = [0] * len(prices) # [0 0 0 0 0 4]
-max_update[len(prices)-1] = prices[len(prices)-1]
-for i in range(len(prices)-2, -1, -1):
-    max_update[i] = max(max_update[i+1], prices[i])
-print(max_update)
+# prices = [7, 1, 5, 3, 6, 4]
+# max_update = [0] * len(prices) # [0 0 0 0 0 4]
+# max_update[len(prices)-1] = prices[len(prices)-1]
+# for i in range(len(prices)-2, -1, -1):
+#     max_update[i] = max(max_update[i+1], prices[i])
+# print(max_update)
 
 #[7, 6, 6, 6, 6, 4]
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

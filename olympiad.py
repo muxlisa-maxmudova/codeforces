@@ -131,19 +131,22 @@
 
 
 t = int(input())
-def is_prime(num):
-    for k in range(2,num+1):
-        if (num+1)%k == 0:
-            return False
 for _ in range(t):
     n = int(input())
-    arr = []
-    for i in range(2,n+2):
-        arr.append(i)
-    if is_prime(n):
-        print("YES")
-    else:
-        print("NO")
+    a = list(map(int, input().split()))
+    freq = [0 for k in range(1001)]
+    for i in a:
+        freq[i]+=1
+    most_freq = freq.index(max(freq))
+    sum_others = 0
+    for i in a:
+        if i != most_freq:
+            sum_others+=i
+    print(sum_others+most_freq*min(max(freq), sum(freq)-max(freq)+2))
+
+
+
+
 
 
 
